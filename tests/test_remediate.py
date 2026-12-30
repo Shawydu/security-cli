@@ -13,6 +13,9 @@ ADVISORY = "GHSA-aaaa-bbbb-cccc"
 OSV = """#!/usr/bin/env python3
 import json, sys
 vulnerable = '1.0.0' in open('uv.lock').read()
+if not vulnerable and '--all-packages' not in sys.argv:  # like the real tool: clean packages are listed only on request
+    print('{"results": []}')
+    sys.exit(0)
 vulns = [{"id": "GHSA-aaaa-bbbb-cccc", "aliases": ["CVE-2024-0001"]}] if vulnerable else []
 print(json.dumps({"results": [{"packages": [{"package": {"ecosystem": "PyPI", "name": "demo", "version": "1.0.0" if vulnerable else "2.0.0"}, "vulnerabilities": vulns}]}]}))
 sys.exit(1 if vulnerable else 0)
