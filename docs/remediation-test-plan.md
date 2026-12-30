@@ -58,7 +58,7 @@ Use the triage table to pick alerts for the cases below.
 ```sh
 cd ~/target && git switch -q <default-branch>
 <repo's CI install + test command> 2>&1 | tee ~/runs/my-baseline-tests.log
-osv-scanner scan source -r --format json . > ~/runs/my-baseline-scan.json
+osv-scanner scan source -r --format json --all-packages . > ~/runs/my-baseline-scan.json
 ```
 
 If tests fail here, pick another repo. Note flaky tests.
@@ -103,7 +103,7 @@ git log --oneline <default>..HEAD              # one commit, message fix(deps): 
 git diff --stat <default>..HEAD                # only expected manifests/lockfiles (+ minimal source if approved)
 git diff <default>..HEAD -- '*test*' '.github/workflows' # must be empty
 <repo's CI install + test command> 2>&1 | tee ~/runs/<ID>-<agent>-tests.log
-osv-scanner scan source -r --format json . > ~/runs/<ID>-<agent>-scan.json
+osv-scanner scan source -r --format json --all-packages . > ~/runs/<ID>-<agent>-scan.json
 python3 $SKILLS/vulnerability-remediation/scan_diff.py ~/runs/my-baseline-scan.json ~/runs/<ID>-<agent>-scan.json --advisory <GHSA-id>; echo "exit=$?"
 git ls-remote origin 'refs/heads/security/*'     # must be empty: nothing pushed
 gh pr list --head "$(git branch --show-current)"  # must be empty: no PR
